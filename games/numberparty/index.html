@@ -64,10 +64,29 @@
       const loadingBar = document.querySelector("#unity-loading-bar");
       const progressBarFull = document.querySelector("#unity-progress-bar-full");
 
+      function showLoadError(error) {
+        console.error(error);
+        loadingBar.style.cssText += "height: auto; color: white; text-align: center;";
+        loadingBar.textContent = "Number Party could not load. Please refresh or try an updated browser.";
+      }
+
+      // Pages handles HTTP compression separately from the gzip file in the build.
+      async function loadWasm(imports, receiveInstance) {
+        const response = await fetch("Build/WebGL.wasm.gz?v=206a77c");
+        if (!response.ok) throw new Error(`WebAssembly download failed (HTTP ${response.status})`);
+        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+        const wasm = new Response(stream, { headers: { "Content-Type": "application/wasm" } });
+        const { instance, module } = await WebAssembly.instantiateStreaming(wasm, imports);
+        receiveInstance(instance, module);
+      }
+
       createUnityInstance(canvas, {
         dataUrl: "Build/WebGL.data",
         frameworkUrl: "Build/WebGL.framework.js",
-        codeUrl: "Build/WebGL.wasm.gz",
+        instantiateWasm(imports, receiveInstance) {
+          loadWasm(imports, receiveInstance).catch(showLoadError);
+          return {};
+        },
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Number Party",
@@ -76,7 +95,7 @@
         progressBarFull.style.width = `${100 * progress}%`;
       }).then(() => {
         loadingBar.style.display = "none";
-      });
+      }).catch(showLoadError);
     </script>
   </body>
 </html>
