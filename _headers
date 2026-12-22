@@ -1,0 +1,4 @@
+/games/numberparty/Build/WebGL.wasm.gz
+  Content-Type: application/wasm
+  Content-Encoding: gzip
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
