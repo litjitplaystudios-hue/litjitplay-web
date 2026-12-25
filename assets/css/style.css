@@ -133,64 +133,54 @@ nav a:hover{
 
 .thai-game{
     grid-column:1 / -1;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:24px;
-    background:linear-gradient(110deg,#1e293b,#123956);
-    border-color:#38bdf866;
-}
-
-.thai-game .badge{
-    background:#38bdf8;
-    color:#0f172a;
+    display:grid;
+    grid-template-columns:min(26rem,42vw);
+    justify-items:center;
+    text-align:center;
+    gap:20px;
+    padding:24px 4% 36px;
+    background:
+        linear-gradient(90deg,rgba(24,9,49,.9),rgba(24,9,49,.68) min(25rem,48%),transparent min(39rem,68%)),
+        #211339 url("../images/thaithai-bg.webp") center 58% / cover;
+    border-color:#ffffff30;
 }
 
 .thai-game h3{
-    margin:10px 0 0;
-    font-size:clamp(1.5rem,3.5vw,2.25rem);
+    margin:0;
+    width:min(100%,36vw);
 }
 
-.letter-tiles{
-    display:flex;
-    gap:6px;
-    font-size:2rem;
+.thai-game img{
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+.thai-game p{
+    color:#fff;
+    font-size:clamp(1rem,1.6vw,1.25rem);
     font-weight:bold;
-    color:#0f172a;
+    text-shadow:0 2px 4px #1a0b2e;
+    text-wrap:balance;
 }
 
-.letter-tiles span{
-    display:grid;
-    place-items:center;
-    width:1.65em;
-    aspect-ratio:1;
-    border-radius:10px;
-    background:#f8fafc;
-    box-shadow:0 4px 0 #94a3b8;
-    transform:translateY(-6px);
-}
-
-.letter-tiles span:first-child{
-    background:#7dd3fc;
-    box-shadow:0 4px 0 #0284c7;
-    transform:rotate(-12deg);
-}
-
-.letter-tiles span:last-child{
-    background:#fbbf24;
-    box-shadow:0 4px 0 #d97706;
-    transform:rotate(12deg);
+.thai-game p span{
+    display:block;
 }
 
 .thai-game .btn{
     margin:0;
-    color:#0f172a;
-    white-space:nowrap;
+    padding:12px 36px;
+    background:linear-gradient(#ffeb66,#ffb600);
+    color:#341544;
+    box-shadow:0 4px 0 #b65008,0 6px 14px #190b3366;
+    border-radius:30px;
+    font-size:1.125rem;
 }
 
 .thai-game .btn:hover,
 .thai-game .btn:focus-visible{
-    background:#7dd3fc;
+    background:#ffeb66;
 }
 
 .upcoming{
@@ -257,7 +247,24 @@ footer{
     }
 
     .thai-game{
-        flex-direction:column;
-        text-align:center;
+        grid-template-columns:min(26rem,100%);
+        justify-content:center;
+        grid-template-rows:1fr auto auto;
+        min-height:460px;
+        padding:16px 4% 32px;
+        background-image:
+            linear-gradient(transparent 53%,rgba(24,9,49,.85) 69%),
+            url("../images/thaithai-bg.webp");
+        background-position:center,60% center;
+    }
+
+    .thai-game h3{
+        width:min(100%,340px);
+    }
+}
+
+@media(max-width:384px){
+    .thai-game p span{
+        display:inline;
     }
 }
