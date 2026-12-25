@@ -95,7 +95,7 @@ nav a:hover{
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:30px;
 }
 
@@ -129,6 +129,68 @@ nav a:hover{
     border-radius:20px;
     font-size:.75rem;
     font-weight:bold;
+}
+
+.thai-game{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    background:linear-gradient(110deg,#1e293b,#123956);
+    border-color:#38bdf866;
+}
+
+.thai-game .badge{
+    background:#38bdf8;
+    color:#0f172a;
+}
+
+.thai-game h3{
+    margin:10px 0 0;
+    font-size:clamp(1.5rem,3.5vw,2.25rem);
+}
+
+.letter-tiles{
+    display:flex;
+    gap:6px;
+    font-size:2rem;
+    font-weight:bold;
+    color:#0f172a;
+}
+
+.letter-tiles span{
+    display:grid;
+    place-items:center;
+    width:1.65em;
+    aspect-ratio:1;
+    border-radius:10px;
+    background:#f8fafc;
+    box-shadow:0 4px 0 #94a3b8;
+    transform:translateY(-6px);
+}
+
+.letter-tiles span:first-child{
+    background:#7dd3fc;
+    box-shadow:0 4px 0 #0284c7;
+    transform:rotate(-12deg);
+}
+
+.letter-tiles span:last-child{
+    background:#fbbf24;
+    box-shadow:0 4px 0 #d97706;
+    transform:rotate(12deg);
+}
+
+.thai-game .btn{
+    margin:0;
+    color:#0f172a;
+    white-space:nowrap;
+}
+
+.thai-game .btn:hover,
+.thai-game .btn:focus-visible{
+    background:#7dd3fc;
 }
 
 .upcoming{
@@ -188,5 +250,14 @@ footer{
 
     .hero h1{
         font-size:2rem;
+    }
+
+    .cards{
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .thai-game{
+        flex-direction:column;
+        text-align:center;
     }
 }
