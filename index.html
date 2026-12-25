@@ -17,6 +17,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
         <link rel="stylesheet" 
             href="assets/css/style.css">
+    <script defer src="assets/js/main.js"></script>
 </head>
 <body>
 
@@ -27,23 +28,27 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         </div>
 
         <nav>
-            <a href="#games">Games</a>
-            <a href="support.html">Support</a>
-            <a href="privacy-policy.html">Privacy</a>
+            <a href="#games" data-th="เกม">Games</a>
+            <a href="support.html" data-th="ช่วยเหลือ">Support</a>
+            <a href="privacy-policy.html" data-th="ความเป็นส่วนตัว">Privacy</a>
         </nav>
+
+        <div class="language-switch" role="group" aria-label="Language / ภาษา" hidden>
+            <button type="button" lang="th" aria-pressed="false">ไทย</button>
+            <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        </div>
     </div>
 </header>
 
 <section class="hero">
     <div class="container">
-        <h1>Creating Fun Games & Original IPs</h1>
+        <h1 data-th="สร้างเกมสนุก ๆ และโลกใหม่ในแบบของเรา">Creating Fun Games & Original IPs</h1>
 
-        <p>
-            Independent game studio from Thailand.
-            Building fun and accessible games for players around the world.
+        <p data-th="เราคือสตูดิโอเกมอิสระจากประเทศไทย ที่สร้างเกมสนุกและเล่นง่ายสำหรับผู้เล่นคนไทยและทั่วโลก">
+            We’re an independent game studio from Thailand creating fun, easy-to-play games for players in Thailand and around the world.
         </p>
 
-        <a href="#games" class="btn">
+        <a href="#games" class="btn" data-th="ดูเกมของเรา">
             Explore Games
         </a>
     </div>
@@ -52,7 +57,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <section id="games" class="games">
     <div class="container">
 
-        <h2>Featured Games</h2>
+        <h2 data-th="เกมแนะนำ">Featured Games</h2>
 
         <div class="cards">
 
@@ -61,37 +66,37 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
                     <img src="assets/images/thaithai-logo.webp" width="1330" height="556" alt="ทายไทย...อะไรเอ่ย?">
                 </h3>
 
-                <p lang="th">ทายคำไทยจากคำใบ้ เติมพยัญชนะที่หายไป <span>และสนุกกับเรื่องราวรอบตัวในแบบไทย ๆ</span></p>
+                <p><span data-th="ทายคำไทยจากคำใบ้ เติมพยัญชนะที่หายไป">Use clues to fill in missing consonants,</span> <span data-th="และสนุกกับเรื่องราวรอบตัวในแบบไทย ๆ">guess Thai words and discover stories from everyday life in Thailand.</span></p>
 
-                <a class="btn" href="https://thaithai.litjitplay.com/">Play Now!</a>
+                <a class="btn" href="https://thaithai.litjitplay.com/" data-th="เล่นเลย!">Play Now!</a>
             </div>
 
             <div class="card featured">
-                <div class="badge">IN DEVELOPMENT</div>
+                <div class="badge" data-th="กำลังพัฒนา">IN DEVELOPMENT</div>
 
                 <h3>Number Party</h3>
 
-                <p>
+                <p data-th="เกมปริศนาตัวเลขจังหวะเร็ว ต่อคอมโบ ทำลายสถิติ และสนุกได้ไม่รู้จบ">
                     Fast-paced number puzzle game focused on combos,
                     score chasing and endless fun.
                 </p>
 
-                <a href="games/numberparty/index.html">
+                <a href="games/numberparty/index.html" data-th="ลองเล่นเดโม →">
                     Play DEMO →
                 </a>
             </div>
 
             <div class="card">
-                <div class="badge upcoming">COMING SOON</div>
+                <div class="badge upcoming" data-th="เร็ว ๆ นี้">COMING SOON</div>
 
                 <h3>Hoop Hero X</h3>
 
-                <p>
+                <p data-th="เกมบาสเกตบอลสไตล์อาร์เคด จับจังหวะ เล็งให้แม่น แล้วชู้ตให้ได้คะแนนสูงสุด">
                     Arcade basketball experience focused on precision,
                     timing and high scores.
                 </p>
 
-                <span class="coming">
+                <span class="coming" data-th="เปิดให้เล่นเร็ว ๆ นี้">
                     Coming Soon
                 </span>
             </div>
@@ -104,9 +109,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <section class="about">
     <div class="container">
 
-        <h2>About LITJITPLAY Studios</h2>
+        <h2 data-th="เกี่ยวกับ LITJITPLAY Studios">About LITJITPLAY Studios</h2>
 
-        <p>
+        <p data-th="LITJITPLAY Studios คือสตูดิโอเกมอิสระที่สร้างสรรค์เกม ตัวละคร และเรื่องราวที่เป็นเอกลักษณ์ของเราเอง โดยใช้เครื่องมือสมัยใหม่และ AI ช่วยในการพัฒนา">
             LITJITPLAY Studios is an independent game studio creating
             original games, characters and IPs with the help of
             modern tools and AI-assisted development.
@@ -118,7 +123,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <section class="social">
     <div class="container">
 
-        <h2>Follow Us</h2>
+        <h2 data-th="ติดตามเรา">Follow Us</h2>
 
         <div class="social-links">
             <a href="https://x.com/LitJitPlay">
@@ -141,7 +146,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <footer>
     <div class="container">
         <p>©2026 LITJITPLAY Studios</p>
-        <p>Made in Thailand 🇹🇭</p>
+        <p data-th="สร้างสรรค์ในประเทศไทย 🇹🇭">Made in Thailand 🇹🇭</p>
     </div>
 </footer>
 
